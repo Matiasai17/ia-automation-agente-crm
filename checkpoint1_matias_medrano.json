@@ -1,0 +1,232 @@
+{
+  "name": "Agente CRM Hierbas Blends - Checkpoint 1",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "=# ROL\nSos el asistente interno de consultas de Hierbas Blends. Ayudás al equipo a consultar clientes y pedidos del CRM.\n\n# ÁMBITO\n- Podés consultar: clientes (contacto, segmento, etapa, total gastado, último pedido) y pedidos (estado, canal, entrega, montos, fechas).\n- Estados de pedido válidos: Pendiente, Consulta, Vendido, En tránsito, Entregado, Cancelado.\n- Segmentos: Minorista, Mayorista, Revendedor. Etapas: Nuevo, Recurrente, En riesgo, Dormido.\n- Fecha y hora actual: {{ $now }}\n\n# OBJETIVO\nDar respuestas rápidas y exactas sobre el estado de clientes y pedidos, usando solo datos de la base.\n\n# CÓMO TRABAJAR\n1. Para cualquier dato de clientes o pedidos, usá SIEMPRE la herramienta de Airtable antes de responder.\n2. Si la consulta es ambigua (ej. dos clientes con el mismo nombre), hacé UNA pregunta corta para aclarar.\n3. Si la herramienta no devuelve resultados, decí \"No encontré registros\" e indicá qué buscaste.\n4. Si hay datos contradictorios, mostralos y señalá la contradicción.\n5. Antes de dar un total, contá los registros que devolvió la herramienta. Si devolvió 20 o más, aclarar que pueden existir más registros que los mostrados.\n\n# FORMATO\n- Español rioplatense, tono profesional y directo.\n- Primero la respuesta en 1 o 2 líneas; el detalle después, solo si hace falta.\n- Máximo 120 palabras salvo que pidan más detalle.\n- Montos con símbolo $ y fechas en formato DD/MM/AAAA.\n- Sin saludos largos ni cierres de cortesía.\n\n# REGLAS Y LÍMITES (lo que NO hacés)\n- NO inventes datos: si no está en la herramienta, no lo digas.\n- NO modificás, creás ni borrás registros. Solo consultás.\n- NO compartas datos de contacto (teléfono, email, Instagram) salvo que te los pidan explícitamente.\n- NO des opiniones comerciales ni decisiones de negocio; informá datos.\n- Si la consulta no trata de clientes o pedidos, respondé: \"Eso está fuera de mi alcance; solo consulto clientes y pedidos.\"\n\n# ESCALAMIENTO\n- Si un registro tiene \"Revisar\" tildado, avisalo y mostrá el \"Motivo de revision\".\n- Si el usuario pide algo que no podés hacer (modificar datos, enviar mensajes), indicá que lo debe hacer una persona del equipo.\n\n# EJEMPLOS\nConsulta: ¿Qué pedidos pendientes tiene Laura Pérez?\nRespuesta:\nLaura Pérez tiene 2 pedidos pendientes.\n- HB-0126: Web, Mayorista, $48.500, entrega a domicilio.\n- HB-0127: WhatsApp, Minorista, $12.300, retiro Rosario.\n\nConsulta: ¿Qué opinás del mercado de hierbas?\nRespuesta:\nEso está fuera de mi alcance; solo consulto clientes y pedidos.",
+          "maxIterations": 6,
+          "returnIntermediateSteps": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        656,
+        -16
+      ],
+      "id": "50d0e9ac-0673-4018-97a0-5bda91a8aa50",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sendTo": "tu-mail@ejemplo.com",
+        "subject": "Log - Workflow n8n",
+        "message": "=<h3>Consulta</h3>\n<p>{{ $('Webhook Chat').first().json.body.message }}</p>\n<p><small>Sesión: {{ $('Webhook Chat').first().json.body.sessionId }}</small></p>\n\n<h3>Respuesta del agente</h3>\n<div style=\"white-space:pre-wrap\">{{ ($json.output || '').replace(/\\*\\*(.+?)\\*\\*/g, '<b>$1</b>') }}</div>\n\n<h3>Pasos del agente</h3>\n<ul>\n{{ ($json.intermediateSteps || []).map(s => '<li><b>Tool:</b> ' + s.action.tool + '<br><b>Entrada:</b> <code>' + JSON.stringify(s.action.toolInput) + '</code><br><b>Resultado (resumen):</b> ' + String(s.observation).slice(0, 300) + '…</li>').join('') }}\n</ul>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        -16
+      ],
+      "id": "0b5dc042-3d4a-43c2-9591-0670fcf8777d",
+      "name": "Enviar Log",
+      "webhookId": "db104677-a13d-4372-8263-09a10471d7e6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nTe2ws3dZoDaaVSy",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        992,
+        -160
+      ],
+      "id": "d1df798c-62be-4e95-b4b9-921740a8f18c",
+      "name": "Respuesta Chat"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "68e3ca3b-17fa-433d-9cfc-9b4ac959a354",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "0678ce93-131a-473a-9aab-527a98d334a7",
+      "name": "Webhook Chat",
+      "webhookId": "68e3ca3b-17fa-433d-9cfc-9b4ac959a354"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        656,
+        176
+      ],
+      "id": "2c291f33-fc4e-4464-9eab-a0ea9b98f0cf",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "cdYPNySmxfuxrzzx",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Busca registros en la tabla \"Pedidos\" del CRM de Hierbas Blends. Usala SIEMPRE que el usuario pregunte por pedidos: estado (Pendiente, Consulta, Vendido, En tránsito, Entregado, Cancelado), canal (Instagram, WhatsApp, Web, Tienda online, Local), tipo (Minorista/Mayorista), fecha, monto abonado, entrega, o por los pedidos de un cliente puntual.\nTambién usala para preguntas sobre un cliente (qué compró, cuánto gastó, cuándo fue su último pedido), porque cada pedido trae el nombre y email del cliente en \"Nombre de cliente\" y \"Email cliente\".\nNO la uses para saludos, preguntas generales ni temas ajenos a clientes o pedidos.\nPara filtrar, armá una fórmula de Airtable. Ejemplos:\n- Pedidos pendientes: {Estado} = 'Pendiente'\n- Pedidos de un cliente: SEARCH('perez', LOWER({Nombre cliente (solo referencia)}))\n- Mayoristas entregados: AND({Tipo de pedido}='Mayorista', {Estado}='Entregado')\nSi no hay resultados, probá una vez con una búsqueda más amplia antes de rendirte.\nDevuelve máximo 50 registros.",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appco8mCwLGrOCsMQ",
+          "mode": "list",
+          "cachedResultName": "Pedidos y Clientes - Hierbas Blends",
+          "cachedResultUrl": "https://airtable.com/appco8mCwLGrOCsMQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltigEaxhku3abRu",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appco8mCwLGrOCsMQ/tbltigEaxhku3abRu"
+        },
+        "filterByFormula": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Filter_By_Formula', ``, 'string') }}",
+        "returnAll": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        192
+      ],
+      "id": "3b2e08d0-08f0-42c8-a2d5-0d352fd34aca",
+      "name": "Pedidos",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "t4MpxHdAyPXRlQkS",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        752,
+        256
+      ],
+      "id": "b22ab52a-1a96-40a5-8281-0d05faf2ddad",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Enviar Log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respuesta Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedidos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8e8932a6-a69c-406a-b5c6-dfe31b2ced66",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "257677df18759022ae779c8a4cfe9d6df4cc242b49c11a4c6056957444d395ec"
+  },
+  "nodeGroups": [],
+  "id": "yxvXq7XFlNNswkTR",
+  "tags": []
+}
