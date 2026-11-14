@@ -22,7 +22,7 @@
     },
     {
       "parameters": {
-        "sendTo": "tu-mail@ejemplo.com",
+        "sendTo": "mail@ejemplo.com",
         "subject": "Log - Workflow n8n",
         "message": "=<h3>Consulta</h3>\n<p>{{ $('Webhook Chat').first().json.body.message }}</p>\n<p><small>Sesión: {{ $('Webhook Chat').first().json.body.sessionId }}</small></p>\n\n<h3>Respuesta del agente</h3>\n<div style=\"white-space:pre-wrap\">{{ ($json.output || '').replace(/\\*\\*(.+?)\\*\\*/g, '<b>$1</b>') }}</div>\n\n<h3>Pasos del agente</h3>\n<ul>\n{{ ($json.intermediateSteps || []).map(s => '<li><b>Tool:</b> ' + s.action.tool + '<br><b>Entrada:</b> <code>' + JSON.stringify(s.action.toolInput) + '</code><br><b>Resultado (resumen):</b> ' + String(s.observation).slice(0, 300) + '…</li>').join('') }}\n</ul>",
         "options": {}
