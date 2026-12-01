@@ -1,10 +1,10 @@
 {
-  "name": "HB_Manager_v3",
+  "name": "HB_Manager_v4",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "0ed0542d-d308-4847-9f85-dbdda15619ad",
+        "path": "67bee8c6-fdb2-46f2-b4c2-67591233bbd4",
         "responseMode": "responseNode",
         "options": {
           "allowedOrigins": "https://hierbasblends.com,https://www.hierbasblends.com"
@@ -16,9 +16,9 @@
         -2272,
         448
       ],
-      "id": "ad6655e3-0f81-44a6-a0ab-72fd473a778f",
+      "id": "34cc090e-07d4-44d2-8d48-0e95475a023a",
       "name": "Webhook Chat",
-      "webhookId": "68e3ca3b-17fa-433d-9cfc-9b4ac959a354"
+      "webhookId": "67bee8c6-fdb2-46f2-b4c2-67591233bbd4"
     },
     {
       "parameters": {
@@ -32,7 +32,7 @@
         -880,
         688
       ],
-      "id": "e5bc6ba1-4be6-47b9-953a-97ce3042af32",
+      "id": "ceb1d1de-ef29-4192-b189-caa868270113",
       "name": "Simple Memory"
     },
     {
@@ -51,7 +51,7 @@
         -992,
         576
       ],
-      "id": "89b2d58a-c3ea-41c3-a1d5-67351739f97d",
+      "id": "894de615-bc13-4d40-ba1c-21430710e72a",
       "name": "Anthropic Chat Model",
       "credentials": {
         "anthropicApi": {
@@ -175,7 +175,7 @@
         -640,
         336
       ],
-      "id": "94a562ed-53ba-4a7d-9eb7-5df8fbff858e",
+      "id": "d0c40cfc-2b62-4e44-a9f1-d738dddd52ba",
       "name": "Switch"
     },
     {
@@ -188,7 +188,7 @@
         -768,
         576
       ],
-      "id": "9779482f-0dc7-48f9-89ab-8717ba2bd7b5",
+      "id": "c6ef2040-a2d9-4ec2-8c70-f119620d3b62",
       "name": "Structured Output Parser"
     },
     {
@@ -217,7 +217,7 @@
         -384,
         144
       ],
-      "id": "e029b1ef-0dd1-48b8-bd6e-d3c44f3a26e4",
+      "id": "5d6d1474-76d3-4f17-91e3-f9e7185a1b2a",
       "name": "Entrada consultor"
     },
     {
@@ -246,7 +246,7 @@
         -384,
         368
       ],
-      "id": "be9a346a-c18f-4fad-9228-4d9339c81cf5",
+      "id": "4f5deefa-d5a2-4b43-adab-735dfcb72955",
       "name": "Entrada editor"
     },
     {
@@ -269,7 +269,7 @@
         32,
         0
       ],
-      "id": "7dd0f893-2139-4cf8-9310-4275b7271332",
+      "id": "dd91703d-935c-478b-ad60-917437a4c518",
       "name": "Respuesta Consultor"
     },
     {
@@ -292,7 +292,7 @@
         32,
         352
       ],
-      "id": "767bd6df-529f-4722-99fd-738f3c4ff090",
+      "id": "bb731136-da00-42ac-bc22-a00924289d92",
       "name": "Respuesta Editor"
     },
     {
@@ -315,7 +315,7 @@
         32,
         176
       ],
-      "id": "d5320862-2030-4c7a-abe8-f0e1384620ad",
+      "id": "d7b5e9f1-7d28-4b9b-877a-130184febebc",
       "name": "Fallo worker"
     },
     {
@@ -338,7 +338,7 @@
         -384,
         544
       ],
-      "id": "bfdf9a85-5c14-4f43-9223-3bbe335c9c1b",
+      "id": "1f80cb03-14a8-4a9f-8809-f8da63cce06f",
       "name": "Respuesta directa"
     },
     {
@@ -354,9 +354,9 @@
         -384,
         912
       ],
-      "id": "2f6d405a-eeac-44a0-962f-bdb7650b381e",
+      "id": "ee01e967-fb9a-46ae-a550-69ce93d02b7e",
       "name": "Aviso humano",
-      "webhookId": "3c28ebf2-b5fe-4b81-ac71-0ac897b44d25",
+      "webhookId": "e5035791-cf00-4824-8cb0-8cc92d4d801e",
       "credentials": {
         "gmailOAuth2": {
           "id": "i5G1v0Yz53XdlR1w",
@@ -384,7 +384,7 @@
         32,
         912
       ],
-      "id": "f8784210-6da5-4794-90e2-712b486c0eed",
+      "id": "2a217b2d-ee32-4a41-a820-a991c8b57616",
       "name": "Respuesta escalar"
     },
     {
@@ -399,7 +399,7 @@
         240,
         544
       ],
-      "id": "f8e2f1b6-700a-4c2c-b4b6-7d5deb30d969",
+      "id": "d9054c92-9838-4b59-abcc-14812f88c5ff",
       "name": "Respuesta chat"
     },
     {
@@ -419,7 +419,7 @@
         -928,
         384
       ],
-      "id": "d43973b1-f0e7-4cc8-b0fd-8edf02f9b042",
+      "id": "2462bfa4-b551-4c7f-b158-0ed3a7c981bf",
       "name": "Router (Manager)"
     },
     {
@@ -476,7 +476,7 @@
         144
       ],
       "name": "Delegar a Worker Consultor",
-      "id": "c3847922-7023-4f23-8f5e-74cf64c9eca6",
+      "id": "589ed873-99bf-4a69-a541-321b89f99a92",
       "onError": "continueErrorOutput"
     },
     {
@@ -533,7 +533,7 @@
         368
       ],
       "name": "Delegar a Worker Editor",
-      "id": "00de01d2-6b6d-4cbd-8d4c-82f67207d636",
+      "id": "1313263a-4ca2-4bbd-afb6-50a695fe98ac",
       "onError": "continueErrorOutput"
     },
     {
@@ -565,7 +565,7 @@
         -1760,
         384
       ],
-      "id": "f7bae907-2939-488c-8938-8f38ba182310",
+      "id": "bdb1a3ea-e179-481b-b709-2e23d82d7e34",
       "name": "Leer memoria",
       "alwaysOutputData": true,
       "credentials": {
@@ -586,7 +586,7 @@
         1088,
         480
       ],
-      "id": "aa63e9fe-502f-49d2-8ed2-7612707c315c",
+      "id": "e9151d0e-3f9f-437d-8af2-788ec4a9dc54",
       "name": "Parser Resumidor"
     },
     {
@@ -603,7 +603,7 @@
         928,
         480
       ],
-      "id": "a93904a9-0521-498f-a3cc-2f8ecbfcae79",
+      "id": "c04507ee-880d-49af-972d-e25b8899f3d0",
       "name": "GPT-oss-20b",
       "credentials": {
         "groqApi": {
@@ -632,7 +632,7 @@
         400,
         544
       ],
-      "id": "d7e70abe-32e7-42ba-974a-701a33aef560",
+      "id": "0833f838-eca0-4653-87d0-7f00b4fb50f1",
       "name": "Respuesta final"
     },
     {
@@ -654,7 +654,7 @@
         928,
         304
       ],
-      "id": "86535012-8976-4f8a-9fdf-9ffd9e4259be",
+      "id": "c61ea8f9-dcaa-4501-82bc-6bc1540b6fd6",
       "name": "Resumidor"
     },
     {
@@ -667,7 +667,7 @@
         -1920,
         384
       ],
-      "id": "c2b2c57b-beb3-4d4c-92c7-b6027116793a",
+      "id": "4d9dcb14-1cde-4000-8496-143914ef4537",
       "name": "Validar Session_ID"
     },
     {
@@ -701,7 +701,7 @@
         -1568,
         384
       ],
-      "id": "c6c5f1bb-f31d-4843-927d-380deb770bfb",
+      "id": "d1acddaf-4990-426c-86e6-8640781c7f3d",
       "name": "¿Usuario recurrente?"
     },
     {
@@ -748,7 +748,7 @@
         -1360,
         256
       ],
-      "id": "67d6e1f8-27c5-4b45-a980-296b3c704dc5",
+      "id": "1bd41e79-9505-4cb5-b52c-553382694b4a",
       "name": "Variables de memoria"
     },
     {
@@ -900,7 +900,7 @@
         -1360,
         496
       ],
-      "id": "a1c52eb3-796b-42b5-8459-ac797ebfcc91",
+      "id": "8ec6727c-c4ef-43cb-b698-39194e69018c",
       "name": "Crear usuario nuevo",
       "credentials": {
         "airtableOAuth2Api": {
@@ -953,7 +953,7 @@
         -1168,
         496
       ],
-      "id": "bded2c39-5c87-42ed-8a94-5970a4ec2983",
+      "id": "3e1e9b0d-5dc5-4e62-836d-66c74d8b8be2",
       "name": "Sesión nueva"
     },
     {
@@ -966,7 +966,7 @@
         560,
         720
       ],
-      "id": "eae87035-4f5e-4196-8dd1-ad7868f49c1c",
+      "id": "14b0cef3-8b3d-4569-a898-1da6c4ec9103",
       "name": "Contar mensaje"
     },
     {
@@ -999,7 +999,7 @@
         736,
         544
       ],
-      "id": "d3a79572-2af8-4596-8ccc-3e3032177173",
+      "id": "7fc02f10-878c-482d-95b6-7792038ffe6b",
       "name": "¿Más de 5 mensajes?"
     },
     {
@@ -1012,7 +1012,7 @@
         1264,
         480
       ],
-      "id": "f7262a60-18f0-4a8c-81f5-cdecd9588f0d",
+      "id": "c88dc352-f2d9-4f47-8e8a-0a19e2f8e87b",
       "name": "Preparar resumen"
     },
     {
@@ -1166,7 +1166,7 @@
         1408,
         304
       ],
-      "id": "3828080a-e5dc-4d28-8804-1b9594ff08be",
+      "id": "527dbfa9-365e-40e3-a18f-21e0ab49f50c",
       "name": "Guardar resumen",
       "credentials": {
         "airtableOAuth2Api": {
@@ -1185,7 +1185,7 @@
         1568,
         480
       ],
-      "id": "c36ca894-9b9c-4f02-ba21-805fa01d1d38",
+      "id": "11e54de2-7244-4f30-a893-3ba4fddad2cf",
       "name": "Limpiar historial"
     },
     {
@@ -1337,7 +1337,7 @@
         928,
         656
       ],
-      "id": "8cd2b5cc-02e0-47fa-9bec-b39b412b24b7",
+      "id": "d0bc93b0-70fc-42f9-9c13-60b0b60e0581",
       "name": "Actualizar contador",
       "credentials": {
         "airtableOAuth2Api": {
@@ -1372,7 +1372,7 @@
         -384,
         720
       ],
-      "id": "8983d75a-c0e7-49aa-a691-7320bc3dc1c1",
+      "id": "f471e213-4746-4150-af82-059c86e09573",
       "name": "Entrada comprobantes"
     },
     {
@@ -1427,7 +1427,7 @@
         720
       ],
       "name": "Delegar a Worker Comprobantes",
-      "id": "e8b86431-7c04-4f80-ba7e-15b7e5070f2b",
+      "id": "8e982001-b014-44da-856f-88d7765dec1f",
       "onError": "continueErrorOutput"
     },
     {
@@ -1450,7 +1450,7 @@
         32,
         592
       ],
-      "id": "e54055f0-5945-46c3-85f3-718505e540c1",
+      "id": "7c1e20b5-4c13-4c31-afd9-1c70e22fca12",
       "name": "Respuesta Comprobantes"
     },
     {
@@ -1494,7 +1494,7 @@
         -2096,
         448
       ],
-      "id": "bc2b1f60-d9ca-4f04-bce2-4bbc050b23f3",
+      "id": "4e21346d-c96d-4a51-aab6-e306d45aade5",
       "name": "Token válido?"
     },
     {
@@ -1511,7 +1511,7 @@
         -1920,
         528
       ],
-      "id": "024c937b-289c-4c29-ad86-8320e1036123",
+      "id": "5ad856f1-370d-45c2-9c34-7e5824874e22",
       "name": "Respuesta 401"
     }
   ],
@@ -1973,7 +1973,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -1982,12 +1982,9 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "887be2ff-5cc7-4fe6-9cb3-536bbde18b72",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "257677df18759022ae779c8a4cfe9d6df4cc242b49c11a4c6056957444d395ec"
   },
-  "nodeGroups": [],
-  "id": "JztUMgDqm59UTlb6",
   "tags": []
 }
