@@ -124,6 +124,6 @@ El workflow de correo es autónomo: no depende de `hb_manager_modulo3.json`. Ese
 - **Hilo de Gmail:** el borrador se crea dentro de la conversación original (*Thread ID*), así la fundadora responde en el mismo hilo.
 
 ## 7. Notas
-- Los workflows se entregan **desactivados** y sin datos pineados. Los datos de prueba se borraron de Airtable y Gmail.
+- Los workflows se entregan sin datos pineados. Al importarlos, n8n los deja desactivados.
 - El chat del Módulo 3 no se modificó, salvo la migración de sus credenciales de Airtable a OAuth2.
 - **Próxima mejora:** darle al Agente de correo una herramienta de solo lectura sobre la tabla *Productos* para que complete los precios vigentes en el borrador.
